@@ -36,7 +36,7 @@ public:
 
     void process (juce::AudioBuffer<float>&, const Settings&);
 
-    /** Aktuelle Latenz in Samples: mit Latenzausgleich die Länge des laufenden Stücks, sonst 0 (wie kHs). */
+    /** Aktuelle Latenz in Samples: mit Latenzausgleich die Länge des laufenden Stücks, sonst 0 (wie die Referenz). */
     int getLatencySamples() const noexcept { return compensate ? length : 0; }
 
 private:

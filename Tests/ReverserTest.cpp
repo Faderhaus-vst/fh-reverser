@@ -137,14 +137,14 @@ int main()
         r.check (peak (quiet) < 1.0e-6f, "Stille bleibt still");
     }
 
-    // Standard wie kHs: ohne Latenzausgleich -> Latenz 0, Original (Mix 0) unverzögert
+    // Standard wie die Referenz: ohne Latenzausgleich -> Latenz 0, Original (Mix 0) unverzögert
     {
         ReverserDsp::Settings s;
         s.mix = 0.0f;
         auto dsp = make (s);
         auto x = impulse (20000, 100);
         processAll (dsp, x, s);
-        r.check (dsp.getLatencySamples() == 0, "Standard: gemeldete Latenz " + String (dsp.getLatencySamples()) + " Samples (kHs 0)");
+        r.check (dsp.getLatencySamples() == 0, "Standard: gemeldete Latenz " + String (dsp.getLatencySamples()) + " Samples (Referenz 0)");
         r.check (indexOfPeak (x) == 100 && near (x.getSample (0, 100), 1.0f, 1.0e-6f), "Standard, Mix 0 %: Original unverzögert");
     }
 

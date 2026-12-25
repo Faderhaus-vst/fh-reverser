@@ -3,7 +3,7 @@
 
 using namespace juce;
 
-/** FH Reverser: spielt den Klang in Stücken rückwärts. Standard ohne Latenz (wie kHs); mit Latenzausgleich
+/** FH Reverser: spielt den Klang in Stücken rückwärts. Standard ohne Latenz (wie die Referenz); mit Latenzausgleich
     wird eine Stücklänge dem Host gemeldet und das Original passend verzögert. */
 class ReverserProcessor : public pb::Processor
 {
